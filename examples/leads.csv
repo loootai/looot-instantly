@@ -1,0 +1,5 @@
+first_name,last_name,name,domain,company,linkedin_url,email
+Ada,Example,,example.com,Example Labs,,
+Ben,"Test, Jr.",,example.org,"Test ""Works"" Inc",,
+,,Carla Sample,example.net,,,
+Dan,Fake,,,,,dan.fake@example.com
