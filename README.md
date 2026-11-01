@@ -4,7 +4,7 @@
 
 [![License](https://img.shields.io/github/license/loootai/looot-instantly)](LICENSE) [![Docs](https://img.shields.io/badge/docs-docs.looot.ai-12A06A)](https://docs.looot.ai)
 
-[looot](https://looot.ai) gives a workspace one key and one prepaid balance for 2,500+ data endpoints from 90+ providers. This repo is a small command line tool that uses two of its jobs, find a work email and verify an email, and loads only the valid results into an [Instantly](https://instantly.ai) campaign.
+[looot](https://looot.ai) gives a workspace one key and one prepaid balance for 4,200+ data endpoints from 300+ providers. This repo is a small command line tool that uses two of its jobs, find a work email and verify an email, and loads only the valid results into an [Instantly](https://instantly.ai) campaign.
 
 Status: source only. Not published to npm. Instantly has no code marketplace for third parties, so this runs from your machine with your own keys and needs no approval from Instantly. It has never run against a real Instantly workspace or a paid looot run. See "Not tested on the live platform".
 
