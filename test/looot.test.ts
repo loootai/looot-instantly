@@ -11,8 +11,8 @@ const base = (f: typeof fetch, sleeps: number[] = []) => ({
 });
 
 test('idempotency key is stable for the same day and changes the next day', () => {
-  const input = { name: 'Ada', domain: 'example.com' };
-  const reordered = { domain: 'example.com', name: 'Ada' };
+  const input = { first_name: 'Ada', last_name: 'Lovelace', domain: 'example.com' };
+  const reordered = { domain: 'example.com', last_name: 'Lovelace', first_name: 'Ada' };
   const a = buildIdempotencyKey('job:people.email.find', input, new Date('2026-10-09T01:00:00Z'));
   const b = buildIdempotencyKey('job:people.email.find', reordered, new Date('2026-10-09T23:59:00Z'));
   const c = buildIdempotencyKey('job:people.email.find', input, new Date('2026-10-10T00:01:00Z'));
@@ -25,12 +25,14 @@ test('idempotency key is stable for the same day and changes the next day', () =
 
 test('POST /v1/runs has the documented shape', async () => {
   const f = fakeFetch(() => ({ status: 201, body: run({ email: 'a@example.com' }) }));
-  await runLoootJob(base(f.fetch), 'job:people.email.find', { name: 'Ada' }, 0.05);
+  const input = { first_name: 'Ada', last_name: 'Lovelace', domain: 'example.com' };
+  await runLoootJob(base(f.fetch), 'job:people.email.find', input, 0.05);
   const call = f.calls[0]!;
   assert.equal(call.url, 'https://api.looot.ai/v1/runs');
   assert.equal(call.method, 'POST');
   assert.equal(call.headers.Authorization, 'Bearer test-looot-token');
   assert.equal(call.body.endpointId, 'job:people.email.find');
+  assert.deepEqual(call.body.input, input);
   assert.deepEqual(call.body.fallback, { enabled: true, maxCostUsd: 0.05 });
   assert.equal(call.body.wait, 25);
   assert.match(call.body.idempotencyKey, /^instantly-/);
